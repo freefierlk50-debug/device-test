@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معلومات الجهاز</title>
+</head>
+<body>
+<h2>مشاركة معلومات الجهاز</h2>
+<p>هل توافق على مشاركة المعلومات التقنية التالية؟</p>
+<p>نظام التشغيل والمتصفح وحجم الشاشة.</p>
+
+<button onclick="showInfo()">أوافق</button>
+<button onclick="document.getElementById('info').textContent='لم تتم مشاركة المعلومات.'">
+أرفض
+</button>
+
+<pre id="info"></pre>
+
+<script>
+function showInfo() {
+  const data = {
+    browser: navigator.userAgent,
+    platform: navigator.platform,
+    screen: screen.width + " × " + screen.height
+  };
+
+  document.getElementById("info").textContent =
+    JSON.stringify(data, null, 2);
+}
+</script>
+</body>
+</html>
